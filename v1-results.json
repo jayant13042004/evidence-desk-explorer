@@ -1,0 +1,7380 @@
+{
+  "version": "v1",
+  "embedding": "BAAI/bge-small-en-v1.5",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "summary": {
+    "dense": {
+      "mrr5": 0.912,
+      "precision5": 0.2156,
+      "recall5": 0.9833,
+      "retrieval_ms": 18.5068,
+      "errors": 0
+    },
+    "hybrid": {
+      "mrr5": 0.8619,
+      "precision5": 0.2111,
+      "recall5": 0.9667,
+      "retrieval_ms": 20.3675,
+      "errors": 0
+    },
+    "rerank": {
+      "mrr5": 0.9759,
+      "precision5": 0.2222,
+      "recall5": 1.0,
+      "retrieval_ms": 172.3265,
+      "errors": 0
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "question": "What is Atlas used for?",
+      "expected_answer": [
+        "inventory reconciliation"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 76.9075999269262
+      }
+    },
+    {
+      "id": 2,
+      "question": "Who is the intended user of Atlas?",
+      "expected_answer": [
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.25,
+        "retrieval_ms": 21.299900021404028
+      }
+    },
+    {
+      "id": 3,
+      "question": "How frequently does Atlas refresh data?",
+      "expected_answer": [
+        "8 hours"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Drift.txt#section 3",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.46110010612756
+      }
+    },
+    {
+      "id": 4,
+      "question": "How long does Atlas retain records?",
+      "expected_answer": [
+        "30 days"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 4",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.41189996432513
+      }
+    },
+    {
+      "id": 5,
+      "question": "Which export format does Atlas offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Drift.txt#section 5",
+        "Harbor.txt#section 5",
+        "Atlas.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.12150003388524
+      }
+    },
+    {
+      "id": 6,
+      "question": "Where is Atlas hosted?",
+      "expected_answer": [
+        "Dublin"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.871199943125248
+      }
+    },
+    {
+      "id": 7,
+      "question": "What is the batch limit for Atlas?",
+      "expected_answer": [
+        "200 items"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 7",
+        "Atlas.txt#section 5",
+        "Ember.txt#section 7",
+        "Drift.txt#section 7",
+        "Iris.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.415299942716956
+      }
+    },
+    {
+      "id": 8,
+      "question": "Which team supports Atlas?",
+      "expected_answer": [
+        "Stock Ops"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.206100069917738
+      }
+    },
+    {
+      "id": 9,
+      "question": "What is Atlas used for? And for Beacon?",
+      "expected_answer": [
+        "inventory reconciliation",
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1",
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 1",
+        "Atlas.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Atlas.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.1844000518322
+      }
+    },
+    {
+      "id": 10,
+      "question": "How much does Atlas cost?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "retrieval_ms": 18.966499948874116
+      }
+    },
+    {
+      "id": 11,
+      "question": "What is Beacon used for?",
+      "expected_answer": [
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.315699951723218
+      }
+    },
+    {
+      "id": 12,
+      "question": "Who is the intended user of Beacon?",
+      "expected_answer": [
+        "on-call engineers"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.128100036643445
+      }
+    },
+    {
+      "id": 13,
+      "question": "How frequently does Beacon refresh data?",
+      "expected_answer": [
+        "15 minutes"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 1",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.064100083895028
+      }
+    },
+    {
+      "id": 14,
+      "question": "How long does Beacon retain records?",
+      "expected_answer": [
+        "90 days"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 4",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 14.70780000090599
+      }
+    },
+    {
+      "id": 15,
+      "question": "Which export format does Beacon offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 5",
+        "Juniper.txt#section 5",
+        "Ember.txt#section 5",
+        "Iris.txt#section 5",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 14.214300084859133
+      }
+    },
+    {
+      "id": 16,
+      "question": "Where is Beacon hosted?",
+      "expected_answer": [
+        "Sydney"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.323800056241453
+      }
+    },
+    {
+      "id": 17,
+      "question": "What is the batch limit for Beacon?",
+      "expected_answer": [
+        "50 alerts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 7",
+        "Ember.txt#section 7",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.040199927985668
+      }
+    },
+    {
+      "id": 18,
+      "question": "Which team supports Beacon?",
+      "expected_answer": [
+        "Reliability"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 12.103499961085618
+      }
+    },
+    {
+      "id": 19,
+      "question": "Who is the intended user of Beacon? And for Cedar?",
+      "expected_answer": [
+        "on-call engineers",
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2",
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 1",
+        "Cedar.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 0.5,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.913599968887866
+      }
+    },
+    {
+      "id": 20,
+      "question": "Does Beacon offer SSO?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 3"
+      ],
+      "scores": {
+        "retrieval_ms": 16.86980004888028
+      }
+    },
+    {
+      "id": 21,
+      "question": "What is Cedar used for?",
+      "expected_answer": [
+        "invoice review"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.449299990199506
+      }
+    },
+    {
+      "id": 22,
+      "question": "Who is the intended user of Cedar?",
+      "expected_answer": [
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 19.06230009626597
+      }
+    },
+    {
+      "id": 23,
+      "question": "How frequently does Cedar refresh data?",
+      "expected_answer": [
+        "24 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 3",
+        "Juniper.txt#section 3",
+        "Ember.txt#section 3",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.507200060412288
+      }
+    },
+    {
+      "id": 24,
+      "question": "How long does Cedar retain records?",
+      "expected_answer": [
+        "7 years"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 4",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.16849992610514
+      }
+    },
+    {
+      "id": 25,
+      "question": "Which export format does Cedar offer?",
+      "expected_answer": [
+        "PDF"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 5",
+        "Juniper.txt#section 5",
+        "Ember.txt#section 5",
+        "Cedar.txt#section 1",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 14.596499968320131
+      }
+    },
+    {
+      "id": 26,
+      "question": "Where is Cedar hosted?",
+      "expected_answer": [
+        "Frankfurt"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 2",
+        "Juniper.txt#section 6",
+        "Cedar.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.723800053820014
+      }
+    },
+    {
+      "id": 27,
+      "question": "What is the batch limit for Cedar?",
+      "expected_answer": [
+        "300 invoices"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 7",
+        "Ember.txt#section 7",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 5",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.2558999620378
+      }
+    },
+    {
+      "id": 28,
+      "question": "Which team supports Cedar?",
+      "expected_answer": [
+        "Accounts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 6",
+        "Ember.txt#section 8",
+        "Juniper.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.644799917936325
+      }
+    },
+    {
+      "id": 29,
+      "question": "How frequently does Cedar refresh data? And for Drift?",
+      "expected_answer": [
+        "24 hours",
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 3",
+        "Juniper.txt#section 3",
+        "Ember.txt#section 3",
+        "Drift.txt#section 3",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.879499963484704
+      }
+    },
+    {
+      "id": 30,
+      "question": "Which year was Cedar launched?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 4",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "retrieval_ms": 17.88439997471869
+      }
+    },
+    {
+      "id": 31,
+      "question": "What is Drift used for?",
+      "expected_answer": [
+        "route planning"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 1",
+        "Drift.txt#section 2",
+        "Drift.txt#section 5",
+        "Drift.txt#section 8",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.958300071768463
+      }
+    },
+    {
+      "id": 32,
+      "question": "Who is the intended user of Drift?",
+      "expected_answer": [
+        "dispatchers"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 2",
+        "Drift.txt#section 1",
+        "Drift.txt#section 5",
+        "Drift.txt#section 8",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.401100046001375
+      }
+    },
+    {
+      "id": 33,
+      "question": "How frequently does Drift refresh data?",
+      "expected_answer": [
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 3",
+        "Drift.txt#section 5",
+        "Drift.txt#section 1",
+        "Drift.txt#section 4",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.18529991619289
+      }
+    },
+    {
+      "id": 34,
+      "question": "How long does Drift retain records?",
+      "expected_answer": [
+        "45 days"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 4",
+        "Drift.txt#section 3",
+        "Drift.txt#section 5",
+        "Drift.txt#section 1",
+        "Drift.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.842600053176284
+      }
+    },
+    {
+      "id": 35,
+      "question": "Which export format does Drift offer?",
+      "expected_answer": [
+        "GPX"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 5",
+        "Atlas.txt#section 5",
+        "Ember.txt#section 5",
+        "Juniper.txt#section 5",
+        "Beacon.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.758199923671782
+      }
+    },
+    {
+      "id": 36,
+      "question": "Where is Drift hosted?",
+      "expected_answer": [
+        "Toronto"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 6",
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 2",
+        "Drift.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.651099987328053
+      }
+    },
+    {
+      "id": 37,
+      "question": "What is the batch limit for Drift?",
+      "expected_answer": [
+        "40 stops"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 7",
+        "Drift.txt#section 5",
+        "Ember.txt#section 7",
+        "Atlas.txt#section 7",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.539299950934947
+      }
+    },
+    {
+      "id": 38,
+      "question": "Which team supports Drift?",
+      "expected_answer": [
+        "Logistics"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 8",
+        "Drift.txt#section 6",
+        "Drift.txt#section 2",
+        "Drift.txt#section 1",
+        "Drift.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.3569999858737
+      }
+    },
+    {
+      "id": 39,
+      "question": "How long does Drift retain records? And for Ember?",
+      "expected_answer": [
+        "45 days",
+        "2 years"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4",
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 3",
+        "Ember.txt#section 4",
+        "Ember.txt#section 7",
+        "Ember.txt#section 5",
+        "Drift.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 0.5,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 23.648199974559247
+      }
+    },
+    {
+      "id": 40,
+      "question": "Can Drift run offline?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 6",
+        "Drift.txt#section 1",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 18.725299974903464
+      }
+    },
+    {
+      "id": 41,
+      "question": "What is Ember used for?",
+      "expected_answer": [
+        "energy reporting"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 1",
+        "Ember.txt#section 8",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.852300032041967
+      }
+    },
+    {
+      "id": 42,
+      "question": "Who is the intended user of Ember?",
+      "expected_answer": [
+        "facilities managers"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 1",
+        "Ember.txt#section 8",
+        "Ember.txt#section 2",
+        "Ember.txt#section 3",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 21.863000001758337
+      }
+    },
+    {
+      "id": 43,
+      "question": "How frequently does Ember refresh data?",
+      "expected_answer": [
+        "6 hours"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 3",
+        "Ember.txt#section 7",
+        "Ember.txt#section 1",
+        "Juniper.txt#section 3",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.186099969781935
+      }
+    },
+    {
+      "id": 44,
+      "question": "How long does Ember retain records?",
+      "expected_answer": [
+        "2 years"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 3",
+        "Ember.txt#section 4",
+        "Ember.txt#section 7",
+        "Ember.txt#section 1",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 20.171000040136278
+      }
+    },
+    {
+      "id": 45,
+      "question": "Which export format does Ember offer?",
+      "expected_answer": [
+        "XLSX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 5",
+        "Juniper.txt#section 5",
+        "Cedar.txt#section 5",
+        "Beacon.txt#section 5",
+        "Ember.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.433499964885414
+      }
+    },
+    {
+      "id": 46,
+      "question": "Where is Ember hosted?",
+      "expected_answer": [
+        "Paris"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 6",
+        "Ember.txt#section 1",
+        "Ember.txt#section 3",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 15.41879994329065
+      }
+    },
+    {
+      "id": 47,
+      "question": "What is the batch limit for Ember?",
+      "expected_answer": [
+        "75 meters"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 7",
+        "Ember.txt#section 3",
+        "Ember.txt#section 5",
+        "Ember.txt#section 1",
+        "Ember.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.330400020815432
+      }
+    },
+    {
+      "id": 48,
+      "question": "Which team supports Ember?",
+      "expected_answer": [
+        "Facilities"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 1",
+        "Ember.txt#section 6",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.7345999982208
+      }
+    },
+    {
+      "id": 49,
+      "question": "Which export format does Ember offer? And for Fjord?",
+      "expected_answer": [
+        "XLSX",
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5",
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 5",
+        "Juniper.txt#section 5",
+        "Fjord.txt#section 5",
+        "Harbor.txt#section 5",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.988300072029233
+      }
+    },
+    {
+      "id": 50,
+      "question": "Is Ember available in Hindi?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 5",
+        "Ember.txt#section 1",
+        "Ember.txt#section 6",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "retrieval_ms": 13.209800003096461
+      }
+    },
+    {
+      "id": 51,
+      "question": "What is Fjord used for?",
+      "expected_answer": [
+        "contract tracking"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.459800001233816
+      }
+    },
+    {
+      "id": 52,
+      "question": "Who is the intended user of Fjord?",
+      "expected_answer": [
+        "legal reviewers"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 19.218300003558397
+      }
+    },
+    {
+      "id": 53,
+      "question": "How frequently does Fjord refresh data?",
+      "expected_answer": [
+        "12 hours"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 3",
+        "Ember.txt#section 3",
+        "Fjord.txt#section 1",
+        "Drift.txt#section 3",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.497099957428873
+      }
+    },
+    {
+      "id": 54,
+      "question": "How long does Fjord retain records?",
+      "expected_answer": [
+        "5 years"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 4",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 3",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.014000025577843
+      }
+    },
+    {
+      "id": 55,
+      "question": "Which export format does Fjord offer?",
+      "expected_answer": [
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 5",
+        "Atlas.txt#section 5",
+        "Fjord.txt#section 1",
+        "Harbor.txt#section 5",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.278399943374097
+      }
+    },
+    {
+      "id": 56,
+      "question": "Where is Fjord hosted?",
+      "expected_answer": [
+        "Oslo"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 12.103899964131415
+      }
+    },
+    {
+      "id": 57,
+      "question": "What is the batch limit for Fjord?",
+      "expected_answer": [
+        "80 contracts"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 7",
+        "Ember.txt#section 7",
+        "Atlas.txt#section 7",
+        "Drift.txt#section 7",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 14.420200022868812
+      }
+    },
+    {
+      "id": 58,
+      "question": "Which team supports Fjord?",
+      "expected_answer": [
+        "Legal Ops"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.453799908049405
+      }
+    },
+    {
+      "id": 59,
+      "question": "Where is Fjord hosted? And for Grove?",
+      "expected_answer": [
+        "Oslo",
+        "London"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.149400060996413
+      }
+    },
+    {
+      "id": 60,
+      "question": "Does Fjord have a mobile app?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 3"
+      ],
+      "scores": {
+        "retrieval_ms": 19.010900054126978
+      }
+    },
+    {
+      "id": 61,
+      "question": "What is Grove used for?",
+      "expected_answer": [
+        "leave management"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 1",
+        "Grove.txt#section 2",
+        "Grove.txt#section 8",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.120599910616875
+      }
+    },
+    {
+      "id": 62,
+      "question": "Who is the intended user of Grove?",
+      "expected_answer": [
+        "people partners"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 18.21919996291399
+      }
+    },
+    {
+      "id": 63,
+      "question": "How frequently does Grove refresh data?",
+      "expected_answer": [
+        "4 hours"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 3",
+        "Grove.txt#section 5",
+        "Iris.txt#section 3",
+        "Grove.txt#section 1",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.032099982723594
+      }
+    },
+    {
+      "id": 64,
+      "question": "How long does Grove retain records?",
+      "expected_answer": [
+        "3 years"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 4",
+        "Grove.txt#section 1",
+        "Grove.txt#section 8",
+        "Grove.txt#section 5",
+        "Grove.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.13179997447878
+      }
+    },
+    {
+      "id": 65,
+      "question": "Which export format does Grove offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 5",
+        "Atlas.txt#section 5",
+        "Iris.txt#section 5",
+        "Grove.txt#section 1",
+        "Drift.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.02090001385659
+      }
+    },
+    {
+      "id": 66,
+      "question": "Where is Grove hosted?",
+      "expected_answer": [
+        "London"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 6",
+        "Grove.txt#section 2",
+        "Grove.txt#section 8",
+        "Grove.txt#section 1",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.458099988289177
+      }
+    },
+    {
+      "id": 67,
+      "question": "What is the batch limit for Grove?",
+      "expected_answer": [
+        "500 employees"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 7",
+        "Atlas.txt#section 7",
+        "Grove.txt#section 5",
+        "Ember.txt#section 7",
+        "Iris.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.27259999886155
+      }
+    },
+    {
+      "id": 68,
+      "question": "Which team supports Grove?",
+      "expected_answer": [
+        "People Ops"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1",
+        "Grove.txt#section 6",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.408500076271594
+      }
+    },
+    {
+      "id": 69,
+      "question": "What is the batch limit for Grove? And for Harbor?",
+      "expected_answer": [
+        "500 employees",
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7",
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Atlas.txt#section 7",
+        "Harbor.txt#section 7",
+        "Ember.txt#section 7",
+        "Grove.txt#section 7",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 0.5,
+        "retrieval_ms": 24.397199973464012
+      }
+    },
+    {
+      "id": 70,
+      "question": "What uptime does Grove guarantee?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Grove.txt#section 3",
+        "Grove.txt#section 8",
+        "Grove.txt#section 1",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "retrieval_ms": 20.061500021256506
+      }
+    },
+    {
+      "id": 71,
+      "question": "What is Harbor used for?",
+      "expected_answer": [
+        "shipment tracking"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 17.01900002080947
+      }
+    },
+    {
+      "id": 72,
+      "question": "Who is the intended user of Harbor?",
+      "expected_answer": [
+        "port agents"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.784199910238385
+      }
+    },
+    {
+      "id": 73,
+      "question": "How frequently does Harbor refresh data?",
+      "expected_answer": [
+        "30 minutes"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 3",
+        "Ember.txt#section 3",
+        "Beacon.txt#section 3",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.241100013256073
+      }
+    },
+    {
+      "id": 74,
+      "question": "How long does Harbor retain records?",
+      "expected_answer": [
+        "180 days"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 4",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 3",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.722399952821434
+      }
+    },
+    {
+      "id": 75,
+      "question": "Which export format does Harbor offer?",
+      "expected_answer": [
+        "XML"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 1",
+        "Atlas.txt#section 5",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.716500024311244
+      }
+    },
+    {
+      "id": 76,
+      "question": "Where is Harbor hosted?",
+      "expected_answer": [
+        "Singapore"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.289199982769787
+      }
+    },
+    {
+      "id": 77,
+      "question": "What is the batch limit for Harbor?",
+      "expected_answer": [
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 7",
+        "Ember.txt#section 7",
+        "Atlas.txt#section 7",
+        "Harbor.txt#section 1",
+        "Fjord.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.302200060337782
+      }
+    },
+    {
+      "id": 78,
+      "question": "Which team supports Harbor?",
+      "expected_answer": [
+        "Freight"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.976800001226366
+      }
+    },
+    {
+      "id": 79,
+      "question": "Which team supports Harbor? And for Iris?",
+      "expected_answer": [
+        "Freight",
+        "Creative"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8",
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 8",
+        "Harbor.txt#section 8",
+        "Iris.txt#section 6",
+        "Harbor.txt#section 5",
+        "Iris.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.304900033399463
+      }
+    },
+    {
+      "id": 80,
+      "question": "Who founded Harbor?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 1"
+      ],
+      "scores": {
+        "retrieval_ms": 15.484799980185926
+      }
+    },
+    {
+      "id": 81,
+      "question": "What is Iris used for?",
+      "expected_answer": [
+        "image review"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 1",
+        "Iris.txt#section 8",
+        "Iris.txt#section 2",
+        "Iris.txt#section 5",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.26059992890805
+      }
+    },
+    {
+      "id": 82,
+      "question": "Who is the intended user of Iris?",
+      "expected_answer": [
+        "design leads"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 1",
+        "Iris.txt#section 2",
+        "Iris.txt#section 8",
+        "Iris.txt#section 5",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 20.12790006119758
+      }
+    },
+    {
+      "id": 83,
+      "question": "How frequently does Iris refresh data?",
+      "expected_answer": [
+        "1 hour"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 3",
+        "Iris.txt#section 1",
+        "Juniper.txt#section 3",
+        "Iris.txt#section 4",
+        "Iris.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.18380002118647
+      }
+    },
+    {
+      "id": 84,
+      "question": "How long does Iris retain records?",
+      "expected_answer": [
+        "60 days"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 4",
+        "Iris.txt#section 3",
+        "Iris.txt#section 1",
+        "Iris.txt#section 5",
+        "Iris.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.068799934349954
+      }
+    },
+    {
+      "id": 85,
+      "question": "Which export format does Iris offer?",
+      "expected_answer": [
+        "PNG"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 5",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1",
+        "Juniper.txt#section 5",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.89370004553348
+      }
+    },
+    {
+      "id": 86,
+      "question": "Where is Iris hosted?",
+      "expected_answer": [
+        "Tokyo"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 6",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1",
+        "Iris.txt#section 5",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.272999906912446
+      }
+    },
+    {
+      "id": 87,
+      "question": "What is the batch limit for Iris?",
+      "expected_answer": [
+        "25 images"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 7",
+        "Ember.txt#section 7",
+        "Iris.txt#section 1",
+        "Iris.txt#section 5",
+        "Iris.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.111999982967973
+      }
+    },
+    {
+      "id": 88,
+      "question": "Which team supports Iris?",
+      "expected_answer": [
+        "Creative"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 8",
+        "Iris.txt#section 6",
+        "Iris.txt#section 2",
+        "Iris.txt#section 5",
+        "Iris.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.50389998778701
+      }
+    },
+    {
+      "id": 89,
+      "question": "What is Iris used for? And for Juniper?",
+      "expected_answer": [
+        "image review",
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1",
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Iris.txt#section 1",
+        "Juniper.txt#section 8",
+        "Iris.txt#section 8",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 0.5,
+        "retrieval_ms": 22.254099952988327
+      }
+    },
+    {
+      "id": 90,
+      "question": "How do I cancel Iris?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Iris.txt#section 3",
+        "Iris.txt#section 1",
+        "Iris.txt#section 5",
+        "Iris.txt#section 8",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "retrieval_ms": 16.009300015866756
+      }
+    },
+    {
+      "id": 91,
+      "question": "What is Juniper used for?",
+      "expected_answer": [
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 14.228999963961542
+      }
+    },
+    {
+      "id": 92,
+      "question": "Who is the intended user of Juniper?",
+      "expected_answer": [
+        "support agents"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.074199927970767
+      }
+    },
+    {
+      "id": 93,
+      "question": "How frequently does Juniper refresh data?",
+      "expected_answer": [
+        "5 minutes"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 3",
+        "Ember.txt#section 3",
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 1",
+        "Iris.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.52419995702803
+      }
+    },
+    {
+      "id": 94,
+      "question": "How long does Juniper retain records?",
+      "expected_answer": [
+        "120 days"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.274399965070188
+      }
+    },
+    {
+      "id": 95,
+      "question": "Which export format does Juniper offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 5",
+        "Cedar.txt#section 5",
+        "Ember.txt#section 5",
+        "Juniper.txt#section 8",
+        "Iris.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.02669994160533
+      }
+    },
+    {
+      "id": 96,
+      "question": "Where is Juniper hosted?",
+      "expected_answer": [
+        "Mumbai"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.2833000542596
+      }
+    },
+    {
+      "id": 97,
+      "question": "What is the batch limit for Juniper?",
+      "expected_answer": [
+        "100 tickets"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 7",
+        "Ember.txt#section 7",
+        "Juniper.txt#section 3",
+        "Iris.txt#section 7",
+        "Juniper.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.997900071553886
+      }
+    },
+    {
+      "id": 98,
+      "question": "Which team supports Juniper?",
+      "expected_answer": [
+        "Customer Care"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 16.595799941569567
+      }
+    },
+    {
+      "id": 99,
+      "question": "Who is the intended user of Juniper? And for Atlas?",
+      "expected_answer": [
+        "support agents",
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2",
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 1",
+        "Atlas.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 0.5,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.534099963493645
+      }
+    },
+    {
+      "id": 100,
+      "question": "What is the recovery time for Juniper?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "dense",
+      "hits": [
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 18.93490005750209
+      }
+    },
+    {
+      "id": 1,
+      "question": "What is Atlas used for?",
+      "expected_answer": [
+        "inventory reconciliation"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 4",
+        "Fjord.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.758299971930683
+      }
+    },
+    {
+      "id": 2,
+      "question": "Who is the intended user of Atlas?",
+      "expected_answer": [
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 0.0,
+        "precision5": 0.0,
+        "mrr5": 0,
+        "retrieval_ms": 22.74689998012036
+      }
+    },
+    {
+      "id": 3,
+      "question": "How frequently does Atlas refresh data?",
+      "expected_answer": [
+        "8 hours"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 4",
+        "Atlas.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.30569999665022
+      }
+    },
+    {
+      "id": 4,
+      "question": "How long does Atlas retain records?",
+      "expected_answer": [
+        "30 days"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 4",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.07839993853122
+      }
+    },
+    {
+      "id": 5,
+      "question": "Which export format does Atlas offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.618700004182756
+      }
+    },
+    {
+      "id": 6,
+      "question": "Where is Atlas hosted?",
+      "expected_answer": [
+        "Dublin"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.51259991619736
+      }
+    },
+    {
+      "id": 7,
+      "question": "What is the batch limit for Atlas?",
+      "expected_answer": [
+        "200 items"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 7",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 4",
+        "Iris.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.619999992661178
+      }
+    },
+    {
+      "id": 8,
+      "question": "Which team supports Atlas?",
+      "expected_answer": [
+        "Stock Ops"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 19.692800007760525
+      }
+    },
+    {
+      "id": 9,
+      "question": "What is Atlas used for? And for Beacon?",
+      "expected_answer": [
+        "inventory reconciliation",
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1",
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 1",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 2",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.823199910111725
+      }
+    },
+    {
+      "id": 10,
+      "question": "How much does Atlas cost?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 3"
+      ],
+      "scores": {
+        "retrieval_ms": 20.303299999795854
+      }
+    },
+    {
+      "id": 11,
+      "question": "What is Beacon used for?",
+      "expected_answer": [
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 4",
+        "Iris.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.25210000667721
+      }
+    },
+    {
+      "id": 12,
+      "question": "Who is the intended user of Beacon?",
+      "expected_answer": [
+        "on-call engineers"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 21.092599956318736
+      }
+    },
+    {
+      "id": 13,
+      "question": "How frequently does Beacon refresh data?",
+      "expected_answer": [
+        "15 minutes"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 22.86709996405989
+      }
+    },
+    {
+      "id": 14,
+      "question": "How long does Beacon retain records?",
+      "expected_answer": [
+        "90 days"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 4",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.50549995712936
+      }
+    },
+    {
+      "id": 15,
+      "question": "Which export format does Beacon offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.93930002208799
+      }
+    },
+    {
+      "id": 16,
+      "question": "Where is Beacon hosted?",
+      "expected_answer": [
+        "Sydney"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.94680003169924
+      }
+    },
+    {
+      "id": 17,
+      "question": "What is the batch limit for Beacon?",
+      "expected_answer": [
+        "50 alerts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 7",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.79910009726882
+      }
+    },
+    {
+      "id": 18,
+      "question": "Which team supports Beacon?",
+      "expected_answer": [
+        "Reliability"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.301200074143708
+      }
+    },
+    {
+      "id": 19,
+      "question": "Who is the intended user of Beacon? And for Cedar?",
+      "expected_answer": [
+        "on-call engineers",
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2",
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 27.180699980817735
+      }
+    },
+    {
+      "id": 20,
+      "question": "Does Beacon offer SSO?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 17.79450010508299
+      }
+    },
+    {
+      "id": 21,
+      "question": "What is Cedar used for?",
+      "expected_answer": [
+        "invoice review"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 4",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.323699991218746
+      }
+    },
+    {
+      "id": 22,
+      "question": "Who is the intended user of Cedar?",
+      "expected_answer": [
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 23.611600045114756
+      }
+    },
+    {
+      "id": 23,
+      "question": "How frequently does Cedar refresh data?",
+      "expected_answer": [
+        "24 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.332000011578202
+      }
+    },
+    {
+      "id": 24,
+      "question": "How long does Cedar retain records?",
+      "expected_answer": [
+        "7 years"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 4",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.880900090560317
+      }
+    },
+    {
+      "id": 25,
+      "question": "Which export format does Cedar offer?",
+      "expected_answer": [
+        "PDF"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.250100107863545
+      }
+    },
+    {
+      "id": 26,
+      "question": "Where is Cedar hosted?",
+      "expected_answer": [
+        "Frankfurt"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.63600004091859
+      }
+    },
+    {
+      "id": 27,
+      "question": "What is the batch limit for Cedar?",
+      "expected_answer": [
+        "300 invoices"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 7",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 8",
+        "Juniper.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.302899949252605
+      }
+    },
+    {
+      "id": 28,
+      "question": "Which team supports Cedar?",
+      "expected_answer": [
+        "Accounts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.98210002016276
+      }
+    },
+    {
+      "id": 29,
+      "question": "How frequently does Cedar refresh data? And for Drift?",
+      "expected_answer": [
+        "24 hours",
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 4",
+        "Drift.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 0.5,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 28.009400004521012
+      }
+    },
+    {
+      "id": 30,
+      "question": "Which year was Cedar launched?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 4",
+        "Cedar.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 18.919900059700012
+      }
+    },
+    {
+      "id": 31,
+      "question": "What is Drift used for?",
+      "expected_answer": [
+        "route planning"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 1",
+        "Drift.txt#section 2",
+        "Drift.txt#section 5",
+        "Drift.txt#section 4",
+        "Fjord.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.71720002964139
+      }
+    },
+    {
+      "id": 32,
+      "question": "Who is the intended user of Drift?",
+      "expected_answer": [
+        "dispatchers"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 2",
+        "Drift.txt#section 6",
+        "Drift.txt#section 3",
+        "Drift.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 21.80350001435727
+      }
+    },
+    {
+      "id": 33,
+      "question": "How frequently does Drift refresh data?",
+      "expected_answer": [
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 1",
+        "Drift.txt#section 4",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 22.05070003401488
+      }
+    },
+    {
+      "id": 34,
+      "question": "How long does Drift retain records?",
+      "expected_answer": [
+        "45 days"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 4",
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 8",
+        "Drift.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.779100061394274
+      }
+    },
+    {
+      "id": 35,
+      "question": "Which export format does Drift offer?",
+      "expected_answer": [
+        "GPX"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 6",
+        "Drift.txt#section 1",
+        "Drift.txt#section 8",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.595099940896034
+      }
+    },
+    {
+      "id": 36,
+      "question": "Where is Drift hosted?",
+      "expected_answer": [
+        "Toronto"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 6",
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 8",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.807799952104688
+      }
+    },
+    {
+      "id": 37,
+      "question": "What is the batch limit for Drift?",
+      "expected_answer": [
+        "40 stops"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 7",
+        "Drift.txt#section 5",
+        "Drift.txt#section 2",
+        "Drift.txt#section 3",
+        "Drift.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.512200008146465
+      }
+    },
+    {
+      "id": 38,
+      "question": "Which team supports Drift?",
+      "expected_answer": [
+        "Logistics"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 6",
+        "Drift.txt#section 8",
+        "Drift.txt#section 5",
+        "Drift.txt#section 2",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 19.53050005249679
+      }
+    },
+    {
+      "id": 39,
+      "question": "How long does Drift retain records? And for Ember?",
+      "expected_answer": [
+        "45 days",
+        "2 years"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4",
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 4",
+        "Drift.txt#section 4",
+        "Ember.txt#section 5",
+        "Drift.txt#section 1",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 27.31060003861785
+      }
+    },
+    {
+      "id": 40,
+      "question": "Can Drift run offline?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 3",
+        "Drift.txt#section 6",
+        "Drift.txt#section 8",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 22.07439998164773
+      }
+    },
+    {
+      "id": 41,
+      "question": "What is Ember used for?",
+      "expected_answer": [
+        "energy reporting"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 1",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5",
+        "Ember.txt#section 4",
+        "Ember.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.534599945880473
+      }
+    },
+    {
+      "id": 42,
+      "question": "Who is the intended user of Ember?",
+      "expected_answer": [
+        "facilities managers"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 5",
+        "Ember.txt#section 1",
+        "Ember.txt#section 2",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.25,
+        "retrieval_ms": 22.57070003543049
+      }
+    },
+    {
+      "id": 43,
+      "question": "How frequently does Ember refresh data?",
+      "expected_answer": [
+        "6 hours"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 3",
+        "Ember.txt#section 5",
+        "Ember.txt#section 7",
+        "Ember.txt#section 8",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.99139991030097
+      }
+    },
+    {
+      "id": 44,
+      "question": "How long does Ember retain records?",
+      "expected_answer": [
+        "2 years"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 4",
+        "Ember.txt#section 3",
+        "Ember.txt#section 5",
+        "Ember.txt#section 8",
+        "Ember.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.938499968498945
+      }
+    },
+    {
+      "id": 45,
+      "question": "Which export format does Ember offer?",
+      "expected_answer": [
+        "XLSX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 5",
+        "Ember.txt#section 8",
+        "Ember.txt#section 3",
+        "Ember.txt#section 7",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.511599977500737
+      }
+    },
+    {
+      "id": 46,
+      "question": "Where is Ember hosted?",
+      "expected_answer": [
+        "Paris"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 6",
+        "Ember.txt#section 8",
+        "Ember.txt#section 5",
+        "Ember.txt#section 3",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.91870005056262
+      }
+    },
+    {
+      "id": 47,
+      "question": "What is the batch limit for Ember?",
+      "expected_answer": [
+        "75 meters"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 7",
+        "Ember.txt#section 1",
+        "Ember.txt#section 5",
+        "Ember.txt#section 3",
+        "Ember.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.44289996754378
+      }
+    },
+    {
+      "id": 48,
+      "question": "Which team supports Ember?",
+      "expected_answer": [
+        "Facilities"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 5",
+        "Ember.txt#section 6",
+        "Ember.txt#section 1",
+        "Ember.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.942699995823205
+      }
+    },
+    {
+      "id": 49,
+      "question": "Which export format does Ember offer? And for Fjord?",
+      "expected_answer": [
+        "XLSX",
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5",
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 5",
+        "Fjord.txt#section 5",
+        "Ember.txt#section 1",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.416700022295117
+      }
+    },
+    {
+      "id": 50,
+      "question": "Is Ember available in Hindi?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Ember.txt#section 5",
+        "Ember.txt#section 8",
+        "Ember.txt#section 6",
+        "Ember.txt#section 3",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "retrieval_ms": 19.4978000363335
+      }
+    },
+    {
+      "id": 51,
+      "question": "What is Fjord used for?",
+      "expected_answer": [
+        "contract tracking"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 4",
+        "Fjord.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.319599986076355
+      }
+    },
+    {
+      "id": 52,
+      "question": "Who is the intended user of Fjord?",
+      "expected_answer": [
+        "legal reviewers"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.2,
+        "retrieval_ms": 17.80759997200221
+      }
+    },
+    {
+      "id": 53,
+      "question": "How frequently does Fjord refresh data?",
+      "expected_answer": [
+        "12 hours"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 3",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 4",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.83129999320954
+      }
+    },
+    {
+      "id": 54,
+      "question": "How long does Fjord retain records?",
+      "expected_answer": [
+        "5 years"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 4",
+        "Fjord.txt#section 3",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.410900025628507
+      }
+    },
+    {
+      "id": 55,
+      "question": "Which export format does Fjord offer?",
+      "expected_answer": [
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 13.169499929063022
+      }
+    },
+    {
+      "id": 56,
+      "question": "Where is Fjord hosted?",
+      "expected_answer": [
+        "Oslo"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.114599959924817
+      }
+    },
+    {
+      "id": 57,
+      "question": "What is the batch limit for Fjord?",
+      "expected_answer": [
+        "80 contracts"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 7",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 2",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.70979999937117
+      }
+    },
+    {
+      "id": 58,
+      "question": "Which team supports Fjord?",
+      "expected_answer": [
+        "Legal Ops"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.761900020763278
+      }
+    },
+    {
+      "id": 59,
+      "question": "Where is Fjord hosted? And for Grove?",
+      "expected_answer": [
+        "Oslo",
+        "London"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6",
+        "Fjord.txt#section 1",
+        "Grove.txt#section 2",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.910699946805835
+      }
+    },
+    {
+      "id": 60,
+      "question": "Does Fjord have a mobile app?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 3",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 17.637899960391223
+      }
+    },
+    {
+      "id": 61,
+      "question": "What is Grove used for?",
+      "expected_answer": [
+        "leave management"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 1",
+        "Grove.txt#section 2",
+        "Grove.txt#section 4",
+        "Grove.txt#section 5",
+        "Iris.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.759100046940148
+      }
+    },
+    {
+      "id": 62,
+      "question": "Who is the intended user of Grove?",
+      "expected_answer": [
+        "people partners"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.25,
+        "retrieval_ms": 22.04739989247173
+      }
+    },
+    {
+      "id": 63,
+      "question": "How frequently does Grove refresh data?",
+      "expected_answer": [
+        "4 hours"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 5",
+        "Grove.txt#section 3",
+        "Grove.txt#section 1",
+        "Grove.txt#section 8",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 22.155600017867982
+      }
+    },
+    {
+      "id": 64,
+      "question": "How long does Grove retain records?",
+      "expected_answer": [
+        "3 years"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 4",
+        "Grove.txt#section 5",
+        "Grove.txt#section 1",
+        "Grove.txt#section 3",
+        "Grove.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.53960003145039
+      }
+    },
+    {
+      "id": 65,
+      "question": "Which export format does Grove offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 5",
+        "Grove.txt#section 6",
+        "Grove.txt#section 1",
+        "Grove.txt#section 8",
+        "Grove.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.88320003915578
+      }
+    },
+    {
+      "id": 66,
+      "question": "Where is Grove hosted?",
+      "expected_answer": [
+        "London"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 6",
+        "Grove.txt#section 5",
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.73220000602305
+      }
+    },
+    {
+      "id": 67,
+      "question": "What is the batch limit for Grove?",
+      "expected_answer": [
+        "500 employees"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 7",
+        "Grove.txt#section 5",
+        "Grove.txt#section 1",
+        "Atlas.txt#section 7",
+        "Iris.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.534399944357574
+      }
+    },
+    {
+      "id": 68,
+      "question": "Which team supports Grove?",
+      "expected_answer": [
+        "People Ops"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.283499986864626
+      }
+    },
+    {
+      "id": 69,
+      "question": "What is the batch limit for Grove? And for Harbor?",
+      "expected_answer": [
+        "500 employees",
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7",
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 7",
+        "Grove.txt#section 7",
+        "Grove.txt#section 5",
+        "Grove.txt#section 1",
+        "Harbor.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 26.72059996984899
+      }
+    },
+    {
+      "id": 70,
+      "question": "What uptime does Grove guarantee?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Grove.txt#section 3",
+        "Grove.txt#section 5",
+        "Grove.txt#section 8",
+        "Grove.txt#section 6",
+        "Grove.txt#section 1"
+      ],
+      "scores": {
+        "retrieval_ms": 19.809899968095124
+      }
+    },
+    {
+      "id": 71,
+      "question": "What is Harbor used for?",
+      "expected_answer": [
+        "shipment tracking"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 4",
+        "Fjord.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.80750006623566
+      }
+    },
+    {
+      "id": 72,
+      "question": "Who is the intended user of Harbor?",
+      "expected_answer": [
+        "port agents"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 19.615600001998246
+      }
+    },
+    {
+      "id": 73,
+      "question": "How frequently does Harbor refresh data?",
+      "expected_answer": [
+        "30 minutes"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 3",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.59160000924021
+      }
+    },
+    {
+      "id": 74,
+      "question": "How long does Harbor retain records?",
+      "expected_answer": [
+        "180 days"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 4",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.213799947872758
+      }
+    },
+    {
+      "id": 75,
+      "question": "Which export format does Harbor offer?",
+      "expected_answer": [
+        "XML"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.015999976545572
+      }
+    },
+    {
+      "id": 76,
+      "question": "Where is Harbor hosted?",
+      "expected_answer": [
+        "Singapore"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.551900072954595
+      }
+    },
+    {
+      "id": 77,
+      "question": "What is the batch limit for Harbor?",
+      "expected_answer": [
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 7",
+        "Harbor.txt#section 1",
+        "Atlas.txt#section 7",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 18.17940000910312
+      }
+    },
+    {
+      "id": 78,
+      "question": "Which team supports Harbor?",
+      "expected_answer": [
+        "Freight"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 3",
+        "Harbor.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.742700059898198
+      }
+    },
+    {
+      "id": 79,
+      "question": "Which team supports Harbor? And for Iris?",
+      "expected_answer": [
+        "Freight",
+        "Creative"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8",
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 1",
+        "Iris.txt#section 2",
+        "Harbor.txt#section 5",
+        "Iris.txt#section 6",
+        "Harbor.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 0.0,
+        "precision5": 0.0,
+        "mrr5": 0,
+        "retrieval_ms": 20.998100051656365
+      }
+    },
+    {
+      "id": 80,
+      "question": "Who founded Harbor?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 3"
+      ],
+      "scores": {
+        "retrieval_ms": 13.917399919591844
+      }
+    },
+    {
+      "id": 81,
+      "question": "What is Iris used for?",
+      "expected_answer": [
+        "image review"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 1",
+        "Iris.txt#section 2",
+        "Iris.txt#section 5",
+        "Iris.txt#section 4",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 16.744200023822486
+      }
+    },
+    {
+      "id": 82,
+      "question": "Who is the intended user of Iris?",
+      "expected_answer": [
+        "design leads"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 5",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1",
+        "Iris.txt#section 3",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.2,
+        "retrieval_ms": 17.975199967622757
+      }
+    },
+    {
+      "id": 83,
+      "question": "How frequently does Iris refresh data?",
+      "expected_answer": [
+        "1 hour"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 3",
+        "Iris.txt#section 5",
+        "Iris.txt#section 1",
+        "Iris.txt#section 4",
+        "Iris.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.519400062970817
+      }
+    },
+    {
+      "id": 84,
+      "question": "How long does Iris retain records?",
+      "expected_answer": [
+        "60 days"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 4",
+        "Iris.txt#section 5",
+        "Iris.txt#section 3",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.367700019851327
+      }
+    },
+    {
+      "id": 85,
+      "question": "Which export format does Iris offer?",
+      "expected_answer": [
+        "PNG"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 5",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1",
+        "Iris.txt#section 6",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.521800029091537
+      }
+    },
+    {
+      "id": 86,
+      "question": "Where is Iris hosted?",
+      "expected_answer": [
+        "Tokyo"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 6",
+        "Iris.txt#section 8",
+        "Iris.txt#section 5",
+        "Iris.txt#section 1",
+        "Iris.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.496399930678308
+      }
+    },
+    {
+      "id": 87,
+      "question": "What is the batch limit for Iris?",
+      "expected_answer": [
+        "25 images"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 7",
+        "Iris.txt#section 1",
+        "Iris.txt#section 5",
+        "Iris.txt#section 3",
+        "Iris.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 22.069300059229136
+      }
+    },
+    {
+      "id": 88,
+      "question": "Which team supports Iris?",
+      "expected_answer": [
+        "Creative"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 8",
+        "Iris.txt#section 5",
+        "Iris.txt#section 6",
+        "Iris.txt#section 3",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 15.648500062525272
+      }
+    },
+    {
+      "id": 89,
+      "question": "What is Iris used for? And for Juniper?",
+      "expected_answer": [
+        "image review",
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1",
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 1",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Iris.txt#section 2",
+        "Juniper.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 19.464500015601516
+      }
+    },
+    {
+      "id": 90,
+      "question": "How do I cancel Iris?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Iris.txt#section 3",
+        "Iris.txt#section 5",
+        "Iris.txt#section 8",
+        "Iris.txt#section 1",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "retrieval_ms": 18.273400026373565
+      }
+    },
+    {
+      "id": 91,
+      "question": "What is Juniper used for?",
+      "expected_answer": [
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 4",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 23.06709997355938
+      }
+    },
+    {
+      "id": 92,
+      "question": "Who is the intended user of Juniper?",
+      "expected_answer": [
+        "support agents"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 24.719399982132018
+      }
+    },
+    {
+      "id": 93,
+      "question": "How frequently does Juniper refresh data?",
+      "expected_answer": [
+        "5 minutes"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 21.18250005878508
+      }
+    },
+    {
+      "id": 94,
+      "question": "How long does Juniper retain records?",
+      "expected_answer": [
+        "120 days"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.407800070941448
+      }
+    },
+    {
+      "id": 95,
+      "question": "Which export format does Juniper offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 20.66379995085299
+      }
+    },
+    {
+      "id": 96,
+      "question": "Where is Juniper hosted?",
+      "expected_answer": [
+        "Mumbai"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 17.310500028543174
+      }
+    },
+    {
+      "id": 97,
+      "question": "What is the batch limit for Juniper?",
+      "expected_answer": [
+        "100 tickets"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 7",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 5",
+        "Iris.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 23.608500021509826
+      }
+    },
+    {
+      "id": 98,
+      "question": "Which team supports Juniper?",
+      "expected_answer": [
+        "Customer Care"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 18.18799995817244
+      }
+    },
+    {
+      "id": 99,
+      "question": "Who is the intended user of Juniper? And for Atlas?",
+      "expected_answer": [
+        "support agents",
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2",
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Atlas.txt#section 1",
+        "Juniper.txt#section 5",
+        "Atlas.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 0.5,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 24.61860002949834
+      }
+    },
+    {
+      "id": 100,
+      "question": "What is the recovery time for Juniper?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "hybrid",
+      "hits": [
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 5"
+      ],
+      "scores": {
+        "retrieval_ms": 19.795099971815944
+      }
+    },
+    {
+      "id": 1,
+      "question": "What is Atlas used for?",
+      "expected_answer": [
+        "inventory reconciliation"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 7",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 1601.3180000009015
+      }
+    },
+    {
+      "id": 2,
+      "question": "Who is the intended user of Atlas?",
+      "expected_answer": [
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 167.12389991153032
+      }
+    },
+    {
+      "id": 3,
+      "question": "How frequently does Atlas refresh data?",
+      "expected_answer": [
+        "8 hours"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 3",
+        "Atlas.txt#section 4",
+        "Ember.txt#section 3",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 153.02880003582686
+      }
+    },
+    {
+      "id": 4,
+      "question": "How long does Atlas retain records?",
+      "expected_answer": [
+        "30 days"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 4",
+        "Ember.txt#section 4",
+        "Atlas.txt#section 3",
+        "Iris.txt#section 4",
+        "Drift.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 140.49270004034042
+      }
+    },
+    {
+      "id": 5,
+      "question": "Which export format does Atlas offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 143.6981000006199
+      }
+    },
+    {
+      "id": 6,
+      "question": "Where is Atlas hosted?",
+      "expected_answer": [
+        "Dublin"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 6",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 118.73599991668016
+      }
+    },
+    {
+      "id": 7,
+      "question": "What is the batch limit for Atlas?",
+      "expected_answer": [
+        "200 items"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 7",
+        "Ember.txt#section 7",
+        "Iris.txt#section 7",
+        "Atlas.txt#section 4",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 164.06079998705536
+      }
+    },
+    {
+      "id": 8,
+      "question": "Which team supports Atlas?",
+      "expected_answer": [
+        "Stock Ops"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 5",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 146.69039996806532
+      }
+    },
+    {
+      "id": 9,
+      "question": "What is Atlas used for? And for Beacon?",
+      "expected_answer": [
+        "inventory reconciliation",
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Atlas.txt#section 1",
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 2",
+        "Beacon.txt#section 1",
+        "Atlas.txt#section 8",
+        "Beacon.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 169.14589994121343
+      }
+    },
+    {
+      "id": 10,
+      "question": "How much does Atlas cost?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Atlas.txt#section 7",
+        "Atlas.txt#section 2",
+        "Atlas.txt#section 8",
+        "Atlas.txt#section 1",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "retrieval_ms": 155.00579995568842
+      }
+    },
+    {
+      "id": 11,
+      "question": "What is Beacon used for?",
+      "expected_answer": [
+        "incident paging"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 155.89479997288436
+      }
+    },
+    {
+      "id": 12,
+      "question": "Who is the intended user of Beacon?",
+      "expected_answer": [
+        "on-call engineers"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 154.92030000314116
+      }
+    },
+    {
+      "id": 13,
+      "question": "How frequently does Beacon refresh data?",
+      "expected_answer": [
+        "15 minutes"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 3",
+        "Beacon.txt#section 4",
+        "Harbor.txt#section 3",
+        "Drift.txt#section 3",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 165.86329997517169
+      }
+    },
+    {
+      "id": 14,
+      "question": "How long does Beacon retain records?",
+      "expected_answer": [
+        "90 days"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 4",
+        "Harbor.txt#section 4",
+        "Drift.txt#section 4",
+        "Iris.txt#section 4",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 182.12169990874827
+      }
+    },
+    {
+      "id": 15,
+      "question": "Which export format does Beacon offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 5",
+        "Harbor.txt#section 5",
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 149.12870002444834
+      }
+    },
+    {
+      "id": 16,
+      "question": "Where is Beacon hosted?",
+      "expected_answer": [
+        "Sydney"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 6",
+        "Grove.txt#section 6",
+        "Iris.txt#section 6",
+        "Ember.txt#section 6",
+        "Harbor.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 130.6695999810472
+      }
+    },
+    {
+      "id": 17,
+      "question": "What is the batch limit for Beacon?",
+      "expected_answer": [
+        "50 alerts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 7",
+        "Ember.txt#section 7",
+        "Harbor.txt#section 7",
+        "Iris.txt#section 7",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 147.2952999174595
+      }
+    },
+    {
+      "id": 18,
+      "question": "Which team supports Beacon?",
+      "expected_answer": [
+        "Reliability"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 6",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 126.63590000011027
+      }
+    },
+    {
+      "id": 19,
+      "question": "Who is the intended user of Beacon? And for Cedar?",
+      "expected_answer": [
+        "on-call engineers",
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Beacon.txt#section 2",
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Beacon.txt#section 2",
+        "Cedar.txt#section 2",
+        "Beacon.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 0.3333333333333333,
+        "retrieval_ms": 186.06209999416023
+      }
+    },
+    {
+      "id": 20,
+      "question": "Does Beacon offer SSO?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Beacon.txt#section 8",
+        "Beacon.txt#section 2",
+        "Beacon.txt#section 1",
+        "Beacon.txt#section 5",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "retrieval_ms": 155.74210009071976
+      }
+    },
+    {
+      "id": 21,
+      "question": "What is Cedar used for?",
+      "expected_answer": [
+        "invoice review"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 162.6710999989882
+      }
+    },
+    {
+      "id": 22,
+      "question": "Who is the intended user of Cedar?",
+      "expected_answer": [
+        "finance analysts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 163.60139998141676
+      }
+    },
+    {
+      "id": 23,
+      "question": "How frequently does Cedar refresh data?",
+      "expected_answer": [
+        "24 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 3",
+        "Cedar.txt#section 4",
+        "Juniper.txt#section 3",
+        "Drift.txt#section 3",
+        "Harbor.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 162.49899996910244
+      }
+    },
+    {
+      "id": 24,
+      "question": "How long does Cedar retain records?",
+      "expected_answer": [
+        "7 years"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 4",
+        "Juniper.txt#section 4",
+        "Grove.txt#section 4",
+        "Drift.txt#section 4",
+        "Harbor.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 160.2965999627486
+      }
+    },
+    {
+      "id": 25,
+      "question": "Which export format does Cedar offer?",
+      "expected_answer": [
+        "PDF"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 5",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 167.10039996542037
+      }
+    },
+    {
+      "id": 26,
+      "question": "Where is Cedar hosted?",
+      "expected_answer": [
+        "Frankfurt"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 8",
+        "Grove.txt#section 6",
+        "Juniper.txt#section 6",
+        "Cedar.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 158.1599999917671
+      }
+    },
+    {
+      "id": 27,
+      "question": "What is the batch limit for Cedar?",
+      "expected_answer": [
+        "300 invoices"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 7",
+        "Ember.txt#section 7",
+        "Juniper.txt#section 7",
+        "Grove.txt#section 7",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 158.49319996777922
+      }
+    },
+    {
+      "id": 28,
+      "question": "Which team supports Cedar?",
+      "expected_answer": [
+        "Accounts"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 1",
+        "Cedar.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 139.12539999000728
+      }
+    },
+    {
+      "id": 29,
+      "question": "How frequently does Cedar refresh data? And for Drift?",
+      "expected_answer": [
+        "24 hours",
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Cedar.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 3",
+        "Drift.txt#section 3",
+        "Drift.txt#section 4",
+        "Juniper.txt#section 3",
+        "Cedar.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 191.03229988832027
+      }
+    },
+    {
+      "id": 30,
+      "question": "Which year was Cedar launched?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Cedar.txt#section 4",
+        "Cedar.txt#section 2",
+        "Cedar.txt#section 8",
+        "Cedar.txt#section 6",
+        "Cedar.txt#section 5"
+      ],
+      "scores": {
+        "retrieval_ms": 167.00000001583248
+      }
+    },
+    {
+      "id": 31,
+      "question": "What is Drift used for?",
+      "expected_answer": [
+        "route planning"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 1",
+        "Drift.txt#section 2",
+        "Drift.txt#section 8",
+        "Drift.txt#section 6",
+        "Drift.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 178.31779993139207
+      }
+    },
+    {
+      "id": 32,
+      "question": "Who is the intended user of Drift?",
+      "expected_answer": [
+        "dispatchers"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 2",
+        "Drift.txt#section 1",
+        "Drift.txt#section 6",
+        "Drift.txt#section 8",
+        "Drift.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 180.81110005732626
+      }
+    },
+    {
+      "id": 33,
+      "question": "How frequently does Drift refresh data?",
+      "expected_answer": [
+        "2 hours"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 3",
+        "Drift.txt#section 4",
+        "Drift.txt#section 7",
+        "Beacon.txt#section 3",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 222.86820004228503
+      }
+    },
+    {
+      "id": 34,
+      "question": "How long does Drift retain records?",
+      "expected_answer": [
+        "45 days"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 4",
+        "Drift.txt#section 3",
+        "Harbor.txt#section 4",
+        "Atlas.txt#section 4",
+        "Ember.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 196.4857999701053
+      }
+    },
+    {
+      "id": 35,
+      "question": "Which export format does Drift offer?",
+      "expected_answer": [
+        "GPX"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 5",
+        "Drift.txt#section 8",
+        "Drift.txt#section 1",
+        "Drift.txt#section 2",
+        "Drift.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 208.8281000033021
+      }
+    },
+    {
+      "id": 36,
+      "question": "Where is Drift hosted?",
+      "expected_answer": [
+        "Toronto"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 6",
+        "Drift.txt#section 8",
+        "Drift.txt#section 1",
+        "Drift.txt#section 5",
+        "Drift.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 154.617500025779
+      }
+    },
+    {
+      "id": 37,
+      "question": "What is the batch limit for Drift?",
+      "expected_answer": [
+        "40 stops"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 7",
+        "Ember.txt#section 7",
+        "Drift.txt#section 4",
+        "Fjord.txt#section 7",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 208.27269996516407
+      }
+    },
+    {
+      "id": 38,
+      "question": "Which team supports Drift?",
+      "expected_answer": [
+        "Logistics"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 8",
+        "Drift.txt#section 6",
+        "Drift.txt#section 2",
+        "Drift.txt#section 5",
+        "Drift.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 151.09619998838753
+      }
+    },
+    {
+      "id": 39,
+      "question": "How long does Drift retain records? And for Ember?",
+      "expected_answer": [
+        "45 days",
+        "2 years"
+      ],
+      "gold_passages": [
+        "Drift.txt#section 4",
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 4",
+        "Ember.txt#section 4",
+        "Fjord.txt#section 4",
+        "Grove.txt#section 4",
+        "Cedar.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 206.93270000629127
+      }
+    },
+    {
+      "id": 40,
+      "question": "Can Drift run offline?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Drift.txt#section 2",
+        "Drift.txt#section 1",
+        "Drift.txt#section 8",
+        "Drift.txt#section 6",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "retrieval_ms": 145.3357000136748
+      }
+    },
+    {
+      "id": 41,
+      "question": "What is Ember used for?",
+      "expected_answer": [
+        "energy reporting"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 1",
+        "Ember.txt#section 2",
+        "Ember.txt#section 8",
+        "Ember.txt#section 6",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 185.75209996197373
+      }
+    },
+    {
+      "id": 42,
+      "question": "Who is the intended user of Ember?",
+      "expected_answer": [
+        "facilities managers"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 2",
+        "Ember.txt#section 1",
+        "Ember.txt#section 6",
+        "Ember.txt#section 8",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 154.43809994030744
+      }
+    },
+    {
+      "id": 43,
+      "question": "How frequently does Ember refresh data?",
+      "expected_answer": [
+        "6 hours"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 3",
+        "Ember.txt#section 4",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3",
+        "Atlas.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 302.4793000658974
+      }
+    },
+    {
+      "id": 44,
+      "question": "How long does Ember retain records?",
+      "expected_answer": [
+        "2 years"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 4",
+        "Ember.txt#section 3",
+        "Atlas.txt#section 4",
+        "Drift.txt#section 4",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 404.06810003332794
+      }
+    },
+    {
+      "id": 45,
+      "question": "Which export format does Ember offer?",
+      "expected_answer": [
+        "XLSX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 5",
+        "Ember.txt#section 1",
+        "Ember.txt#section 6",
+        "Ember.txt#section 2",
+        "Ember.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 162.70890005398542
+      }
+    },
+    {
+      "id": 46,
+      "question": "Where is Ember hosted?",
+      "expected_answer": [
+        "Paris"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 6",
+        "Ember.txt#section 8",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 152.80819998588413
+      }
+    },
+    {
+      "id": 47,
+      "question": "What is the batch limit for Ember?",
+      "expected_answer": [
+        "75 meters"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 7",
+        "Drift.txt#section 7",
+        "Ember.txt#section 1",
+        "Ember.txt#section 4",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 217.0621999539435
+      }
+    },
+    {
+      "id": 48,
+      "question": "Which team supports Ember?",
+      "expected_answer": [
+        "Facilities"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5",
+        "Ember.txt#section 6",
+        "Ember.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 217.46849990449846
+      }
+    },
+    {
+      "id": 49,
+      "question": "Which export format does Ember offer? And for Fjord?",
+      "expected_answer": [
+        "XLSX",
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Ember.txt#section 5",
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 5",
+        "Fjord.txt#section 5",
+        "Ember.txt#section 8",
+        "Ember.txt#section 2",
+        "Fjord.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 274.09560000523925
+      }
+    },
+    {
+      "id": 50,
+      "question": "Is Ember available in Hindi?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Ember.txt#section 8",
+        "Ember.txt#section 1",
+        "Ember.txt#section 6",
+        "Ember.txt#section 2",
+        "Ember.txt#section 5"
+      ],
+      "scores": {
+        "retrieval_ms": 215.55009996518493
+      }
+    },
+    {
+      "id": 51,
+      "question": "What is Fjord used for?",
+      "expected_answer": [
+        "contract tracking"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 212.81439997255802
+      }
+    },
+    {
+      "id": 52,
+      "question": "Who is the intended user of Fjord?",
+      "expected_answer": [
+        "legal reviewers"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 219.1526999231428
+      }
+    },
+    {
+      "id": 53,
+      "question": "How frequently does Fjord refresh data?",
+      "expected_answer": [
+        "12 hours"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 3",
+        "Fjord.txt#section 4",
+        "Harbor.txt#section 3",
+        "Drift.txt#section 3",
+        "Atlas.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 175.22149998694658
+      }
+    },
+    {
+      "id": 54,
+      "question": "How long does Fjord retain records?",
+      "expected_answer": [
+        "5 years"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 4",
+        "Harbor.txt#section 4",
+        "Drift.txt#section 4",
+        "Fjord.txt#section 3",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 175.757999997586
+      }
+    },
+    {
+      "id": 55,
+      "question": "Which export format does Fjord offer?",
+      "expected_answer": [
+        "DOCX"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 7",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 152.4619999108836
+      }
+    },
+    {
+      "id": 56,
+      "question": "Where is Fjord hosted?",
+      "expected_answer": [
+        "Oslo"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 127.56870000157505
+      }
+    },
+    {
+      "id": 57,
+      "question": "What is the batch limit for Fjord?",
+      "expected_answer": [
+        "80 contracts"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 7",
+        "Ember.txt#section 7",
+        "Drift.txt#section 7",
+        "Harbor.txt#section 7",
+        "Atlas.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 178.5583000164479
+      }
+    },
+    {
+      "id": 58,
+      "question": "Which team supports Fjord?",
+      "expected_answer": [
+        "Legal Ops"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 5",
+        "Fjord.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 128.92770010512322
+      }
+    },
+    {
+      "id": 59,
+      "question": "Where is Fjord hosted? And for Grove?",
+      "expected_answer": [
+        "Oslo",
+        "London"
+      ],
+      "gold_passages": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 6",
+        "Grove.txt#section 6",
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 158.61400007270277
+      }
+    },
+    {
+      "id": 60,
+      "question": "Does Fjord have a mobile app?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Fjord.txt#section 8",
+        "Fjord.txt#section 1",
+        "Fjord.txt#section 2",
+        "Fjord.txt#section 6",
+        "Fjord.txt#section 5"
+      ],
+      "scores": {
+        "retrieval_ms": 183.76790010370314
+      }
+    },
+    {
+      "id": 61,
+      "question": "What is Grove used for?",
+      "expected_answer": [
+        "leave management"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 1",
+        "Grove.txt#section 2",
+        "Grove.txt#section 8",
+        "Grove.txt#section 6",
+        "Grove.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 176.14229989703745
+      }
+    },
+    {
+      "id": 62,
+      "question": "Who is the intended user of Grove?",
+      "expected_answer": [
+        "people partners"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1",
+        "Grove.txt#section 6",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 181.59619998186827
+      }
+    },
+    {
+      "id": 63,
+      "question": "How frequently does Grove refresh data?",
+      "expected_answer": [
+        "4 hours"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 3",
+        "Grove.txt#section 4",
+        "Juniper.txt#section 3",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 217.374200001359
+      }
+    },
+    {
+      "id": 64,
+      "question": "How long does Grove retain records?",
+      "expected_answer": [
+        "3 years"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 4",
+        "Juniper.txt#section 4",
+        "Cedar.txt#section 4",
+        "Harbor.txt#section 4",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 146.9558000098914
+      }
+    },
+    {
+      "id": 65,
+      "question": "Which export format does Grove offer?",
+      "expected_answer": [
+        "CSV"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 5",
+        "Grove.txt#section 1",
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 269.4169000023976
+      }
+    },
+    {
+      "id": 66,
+      "question": "Where is Grove hosted?",
+      "expected_answer": [
+        "London"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 6",
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 125.41330000385642
+      }
+    },
+    {
+      "id": 67,
+      "question": "What is the batch limit for Grove?",
+      "expected_answer": [
+        "500 employees"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 7",
+        "Ember.txt#section 7",
+        "Juniper.txt#section 7",
+        "Atlas.txt#section 7",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 121.83029996231198
+      }
+    },
+    {
+      "id": 68,
+      "question": "Which team supports Grove?",
+      "expected_answer": [
+        "People Ops"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 8",
+        "Grove.txt#section 2",
+        "Grove.txt#section 1",
+        "Grove.txt#section 5",
+        "Grove.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 60.66479999572039
+      }
+    },
+    {
+      "id": 69,
+      "question": "What is the batch limit for Grove? And for Harbor?",
+      "expected_answer": [
+        "500 employees",
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Grove.txt#section 7",
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 7",
+        "Harbor.txt#section 7",
+        "Ember.txt#section 7",
+        "Juniper.txt#section 7",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 121.71890004538
+      }
+    },
+    {
+      "id": 70,
+      "question": "What uptime does Grove guarantee?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Grove.txt#section 3",
+        "Grove.txt#section 1",
+        "Grove.txt#section 4",
+        "Grove.txt#section 2",
+        "Grove.txt#section 8"
+      ],
+      "scores": {
+        "retrieval_ms": 187.28850001934916
+      }
+    },
+    {
+      "id": 71,
+      "question": "What is Harbor used for?",
+      "expected_answer": [
+        "shipment tracking"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 146.29940001759678
+      }
+    },
+    {
+      "id": 72,
+      "question": "Who is the intended user of Harbor?",
+      "expected_answer": [
+        "port agents"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 155.88069998193532
+      }
+    },
+    {
+      "id": 73,
+      "question": "How frequently does Harbor refresh data?",
+      "expected_answer": [
+        "30 minutes"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 3",
+        "Harbor.txt#section 4",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3",
+        "Fjord.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 151.75850002560765
+      }
+    },
+    {
+      "id": 74,
+      "question": "How long does Harbor retain records?",
+      "expected_answer": [
+        "180 days"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 4",
+        "Drift.txt#section 4",
+        "Beacon.txt#section 4",
+        "Fjord.txt#section 4",
+        "Atlas.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 158.45380001701415
+      }
+    },
+    {
+      "id": 75,
+      "question": "Which export format does Harbor offer?",
+      "expected_answer": [
+        "XML"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 5",
+        "Harbor.txt#section 7",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 173.85699995793402
+      }
+    },
+    {
+      "id": 76,
+      "question": "Where is Harbor hosted?",
+      "expected_answer": [
+        "Singapore"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 1",
+        "Fjord.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 276.21379995252937
+      }
+    },
+    {
+      "id": 77,
+      "question": "What is the batch limit for Harbor?",
+      "expected_answer": [
+        "150 shipments"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 7",
+        "Ember.txt#section 7",
+        "Drift.txt#section 7",
+        "Fjord.txt#section 7",
+        "Beacon.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 139.57010000012815
+      }
+    },
+    {
+      "id": 78,
+      "question": "Which team supports Harbor?",
+      "expected_answer": [
+        "Freight"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 1",
+        "Harbor.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 160.8769999584183
+      }
+    },
+    {
+      "id": 79,
+      "question": "Which team supports Harbor? And for Iris?",
+      "expected_answer": [
+        "Freight",
+        "Creative"
+      ],
+      "gold_passages": [
+        "Harbor.txt#section 8",
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 8",
+        "Harbor.txt#section 8",
+        "Iris.txt#section 6",
+        "Harbor.txt#section 2",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 84.31139995809644
+      }
+    },
+    {
+      "id": 80,
+      "question": "Who founded Harbor?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Harbor.txt#section 6",
+        "Harbor.txt#section 8",
+        "Harbor.txt#section 2",
+        "Harbor.txt#section 4",
+        "Harbor.txt#section 1"
+      ],
+      "scores": {
+        "retrieval_ms": 69.21680003870279
+      }
+    },
+    {
+      "id": 81,
+      "question": "What is Iris used for?",
+      "expected_answer": [
+        "image review"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 1",
+        "Iris.txt#section 2",
+        "Iris.txt#section 8",
+        "Iris.txt#section 5",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 72.68710003700107
+      }
+    },
+    {
+      "id": 82,
+      "question": "Who is the intended user of Iris?",
+      "expected_answer": [
+        "design leads"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 8",
+        "Iris.txt#section 2",
+        "Iris.txt#section 1",
+        "Iris.txt#section 6",
+        "Iris.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 0.5,
+        "retrieval_ms": 83.97369994781911
+      }
+    },
+    {
+      "id": 83,
+      "question": "How frequently does Iris refresh data?",
+      "expected_answer": [
+        "1 hour"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 3",
+        "Iris.txt#section 4",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3",
+        "Ember.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 70.8524000365287
+      }
+    },
+    {
+      "id": 84,
+      "question": "How long does Iris retain records?",
+      "expected_answer": [
+        "60 days"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 4",
+        "Atlas.txt#section 4",
+        "Ember.txt#section 4",
+        "Grove.txt#section 4",
+        "Beacon.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 111.36129999067634
+      }
+    },
+    {
+      "id": 85,
+      "question": "Which export format does Iris offer?",
+      "expected_answer": [
+        "PNG"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 5",
+        "Iris.txt#section 1",
+        "Iris.txt#section 8",
+        "Iris.txt#section 6",
+        "Iris.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 110.7062998926267
+      }
+    },
+    {
+      "id": 86,
+      "question": "Where is Iris hosted?",
+      "expected_answer": [
+        "Tokyo"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 6",
+        "Iris.txt#section 8",
+        "Grove.txt#section 6",
+        "Ember.txt#section 6",
+        "Juniper.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 67.0005000429228
+      }
+    },
+    {
+      "id": 87,
+      "question": "What is the batch limit for Iris?",
+      "expected_answer": [
+        "25 images"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 7",
+        "Ember.txt#section 7",
+        "Atlas.txt#section 7",
+        "Iris.txt#section 4",
+        "Drift.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 95.59279994573444
+      }
+    },
+    {
+      "id": 88,
+      "question": "Which team supports Iris?",
+      "expected_answer": [
+        "Creative"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 8",
+        "Iris.txt#section 2",
+        "Iris.txt#section 6",
+        "Iris.txt#section 5",
+        "Iris.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 75.68500004708767
+      }
+    },
+    {
+      "id": 89,
+      "question": "What is Iris used for? And for Juniper?",
+      "expected_answer": [
+        "image review",
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Iris.txt#section 1",
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 1",
+        "Juniper.txt#section 1",
+        "Iris.txt#section 2",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 134.45570005569607
+      }
+    },
+    {
+      "id": 90,
+      "question": "How do I cancel Iris?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Iris.txt#section 4",
+        "Iris.txt#section 8",
+        "Iris.txt#section 3",
+        "Iris.txt#section 1",
+        "Iris.txt#section 6"
+      ],
+      "scores": {
+        "retrieval_ms": 132.73539999499917
+      }
+    },
+    {
+      "id": 91,
+      "question": "What is Juniper used for?",
+      "expected_answer": [
+        "ticket triage"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 1"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 83.30009994097054
+      }
+    },
+    {
+      "id": 92,
+      "question": "Who is the intended user of Juniper?",
+      "expected_answer": [
+        "support agents"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 135.75569994281977
+      }
+    },
+    {
+      "id": 93,
+      "question": "How frequently does Juniper refresh data?",
+      "expected_answer": [
+        "5 minutes"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 3"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 4",
+        "Grove.txt#section 3",
+        "Beacon.txt#section 3",
+        "Drift.txt#section 3"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 294.1850000061095
+      }
+    },
+    {
+      "id": 94,
+      "question": "How long does Juniper retain records?",
+      "expected_answer": [
+        "120 days"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 4"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 4",
+        "Grove.txt#section 4",
+        "Cedar.txt#section 4",
+        "Atlas.txt#section 4",
+        "Ember.txt#section 4"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 89.10089998971671
+      }
+    },
+    {
+      "id": 95,
+      "question": "Which export format does Juniper offer?",
+      "expected_answer": [
+        "JSON"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 5"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 8",
+        "Grove.txt#section 5"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 81.32670004852116
+      }
+    },
+    {
+      "id": 96,
+      "question": "Where is Juniper hosted?",
+      "expected_answer": [
+        "Mumbai"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 6"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 6",
+        "Juniper.txt#section 8",
+        "Grove.txt#section 6",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 1"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 79.45509999990463
+      }
+    },
+    {
+      "id": 97,
+      "question": "What is the batch limit for Juniper?",
+      "expected_answer": [
+        "100 tickets"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 7"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 7",
+        "Ember.txt#section 7",
+        "Grove.txt#section 7",
+        "Juniper.txt#section 4",
+        "Cedar.txt#section 7"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 96.95570007897913
+      }
+    },
+    {
+      "id": 98,
+      "question": "Which team supports Juniper?",
+      "expected_answer": [
+        "Customer Care"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 8"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 5",
+        "Juniper.txt#section 6"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.2,
+        "mrr5": 1.0,
+        "retrieval_ms": 92.76299993507564
+      }
+    },
+    {
+      "id": 99,
+      "question": "Who is the intended user of Juniper? And for Atlas?",
+      "expected_answer": [
+        "support agents",
+        "warehouse leads"
+      ],
+      "gold_passages": [
+        "Juniper.txt#section 2",
+        "Atlas.txt#section 2"
+      ],
+      "answerable": true,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 2",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 6",
+        "Atlas.txt#section 2"
+      ],
+      "scores": {
+        "recall5": 1.0,
+        "precision5": 0.4,
+        "mrr5": 1.0,
+        "retrieval_ms": 111.51189997326583
+      }
+    },
+    {
+      "id": 100,
+      "question": "What is the recovery time for Juniper?",
+      "expected_answer": [],
+      "gold_passages": [],
+      "answerable": false,
+      "mode": "rerank",
+      "hits": [
+        "Juniper.txt#section 4",
+        "Juniper.txt#section 3",
+        "Juniper.txt#section 1",
+        "Juniper.txt#section 8",
+        "Juniper.txt#section 2"
+      ],
+      "scores": {
+        "retrieval_ms": 91.94800001569092
+      }
+    }
+  ]
+}

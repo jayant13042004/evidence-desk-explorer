@@ -3,37 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the evidence and measured retrieval results behind Evidence Desk.">
+  <meta name="description" content="Search your own documents and compare three retrieval methods on 100 recorded cases.">
   <title>Evidence Desk · Retrieval Explorer</title>
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header><div class="shell"><a class="brand" href="./">◈ Evidence Desk</a><nav><a href="#explore">Explore</a><a href="#results">Results</a><a href="https://github.com/jayant13042004/evidence-desk-explorer">Source</a></nav></div></header>
+  <header><div class="shell"><a class="brand" href="./">◈ Evidence Desk</a><nav><a href="#explore">Search</a><a href="#results">Benchmark</a><a href="https://github.com/jayant13042004/evidence-desk-explorer">Source</a></nav></div></header>
   <main class="shell">
     <section class="hero">
-      <span class="eyebrow">AI engineering portfolio project</span>
-      <h1>Show the evidence behind an answer.</h1>
-      <p>The full project ingests PDF, DOCX, TXT and CSV files, combines semantic and keyword retrieval, optionally reranks passages, and asks Gemini or Groq to select verifiable quotes. This public explorer lets you inspect its synthetic sample corpus and measured retrieval results.</p>
-      <div class="tags"><span>100 benchmark questions</span><span>3 retrieval methods</span><span>10 sample documents</span></div>
+      <span class="eyebrow">Retrieval explorer</span>
+      <h1>Find the passage behind an answer.</h1>
+      <p>Search ten sample product sheets or try your own documents. Then compare what three retrieval methods found for the same question.</p>
     </section>
     <section id="explore" class="panel">
-      <div class="section-head"><div><span class="eyebrow">Interactive sample</span><h2>Explore the evidence</h2></div><span class="badge">Browser-only lexical ranking</span></div>
-      <p>Ask about a product in the sample sheets. This explorer ranks the supplied passages in your browser. The full backend, embeddings, providers, uploads and cited answers run locally through Docker.</p>
-      <form id="search"><label for="question">Question</label><div class="search-row"><input id="question" placeholder="What format does Atlas export to?" required maxlength="300"><button>Find passages</button></div></form>
-      <div class="examples">Try <button type="button" data-question="Where is Beacon hosted?">Beacon location</button><button type="button" data-question="How long does Cedar retain records?">Cedar retention</button><button type="button" data-question="Who supports Juniper?">Juniper support</button></div>
-      <div id="passages" aria-live="polite"><p class="empty">Enter a question to inspect matching passages.</p></div>
+      <div class="section-head"><h2>Search documents</h2><span class="badge">BM25 · In your browser</span></div>
+      <p id="scope" role="status">Loading sample documents…</p>
+      <form id="search">
+        <label for="question">Question or keywords</label>
+        <div class="search-row"><input id="question" placeholder="Where is Beacon hosted?" required maxlength="300"><button>Find passages</button></div>
+      </form>
+      <div class="examples" id="examples">Try
+        <button type="button" data-question="How long does Cedar retain records?">Retention</button>
+        <button type="button" data-question="What are Atlas and Beacon used for?">Two products</button>
+        <button type="button" data-question="How much does Atlas cost?">Missing evidence</button>
+      </div>
+      <div id="passages" aria-live="polite"></div>
+      <details id="local">
+        <summary>Search your own files</summary>
+        <p>Select up to ten UTF-8 TXT or CSV files, 1 MB combined. Files stay in this tab. CSV search uses text lines. Refresh to clear.</p>
+        <input type="file" id="files" multiple accept=".txt,.csv" aria-label="Local files">
+        <button type="button" id="reset">Restore samples</button>
+        <p id="error" role="alert"></p>
+      </details>
     </section>
     <section id="results" class="panel">
-      <span class="eyebrow">Measured locally</span><h2>Retrieval comparison</h2>
-      <p>All three methods saw the same 100 questions and 80 passages. Ninety questions were answerable, including ten requiring two documents. These synthetic product sheets are deliberately simple, so the results are a baseline.</p>
-      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Recall@5</th><th>MRR@5</th><th>Mean retrieval time</th></tr></thead><tbody><tr><td>Dense</td><td>98.33%</td><td>0.912</td><td>18.5 ms</td></tr><tr><td>Hybrid</td><td>96.67%</td><td>0.862</td><td>20.4 ms</td></tr><tr><td>Hybrid + reranking</td><td>100%</td><td>0.976</td><td>172.3 ms</td></tr></tbody></table></div>
-      <p>Hybrid lost ground on repeated product names. Reranking recovered the labelled passages at higher latency. The full per-question outputs, evaluation code and failure discussion are in the repository.</p>
+      <span class="eyebrow">Recorded backend evaluation · v1</span>
+      <h2>Which method found the evidence?</h2>
+      <p>These results come from the local Python application. Each method searched the same 80 synthetic passages for 100 questions. The table averages retrieval quality across 90 answerable cases and latency across all 100.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Recall@5</th><th>MRR@5</th><th>Mean time</th></tr></thead>
+        <tbody>
+          <tr><td>Dense</td><td>98.33%</td><td>0.912</td><td>18.5 ms</td></tr>
+          <tr><td>Hybrid</td><td>96.67%</td><td>0.862</td><td>20.4 ms</td></tr>
+          <tr><td>Hybrid + reranking</td><td>100%</td><td>0.976</td><td>172.3 ms</td></tr>
+        </tbody></table></div>
+      <p>Reranking recovered every labelled passage here, at about nine times the average latency of dense search. These short, repetitive sheets make an easy benchmark. Performance on longer company documents is still unknown.</p>
+      <label for="case">Inspect a recorded question</label>
+      <select id="case" disabled><option>Loading results…</option></select>
+      <div id="comparison" aria-live="polite"></div>
       <a class="link" href="https://github.com/jayant13042004/evidence-desk-explorer/blob/main/BENCHMARK.md">Read the methodology →</a>
     </section>
-    <section class="panel last"><span class="eyebrow">System design</span><h2>What runs in the full app</h2><div class="steps"><div><b>1</b><h3>Ingest</h3><p>Validate and extract text with document locations. Store chunks in PostgreSQL and embeddings in Qdrant.</p></div><div><b>2</b><h3>Retrieve</h3><p>Search vectors and BM25 terms. Combine rankings with reciprocal rank fusion and optionally rerank.</p></div><div><b>3</b><h3>Answer</h3><p>Send limited evidence to Gemini or Groq. Verify returned quotes against retrieved passages and abstain when evidence is missing.</p></div></div><a class="link" href="https://github.com/jayant13042004/evidence-desk-explorer/blob/main/README.md">View demo source →</a></section>
+    <section class="panel"><span class="eyebrow">System design</span><h2>Inside the full application</h2>
+      <p>The online explorer returns source passages. The full application runs locally and adds these capabilities.</p>
+      <div class="steps">
+        <div><b>1</b><h3>Ingest</h3><p>Extract PDF, DOCX, TXT and CSV text with source locations. Store chunks in PostgreSQL and embeddings in Qdrant.</p></div>
+        <div><b>2</b><h3>Retrieve</h3><p>Combine dense and BM25 rankings with reciprocal rank fusion. Optionally rerank with a cross-encoder.</p></div>
+        <div><b>3</b><h3>Answer</h3><p>Ask Gemini or Groq to select supporting quotes. Verify each quote against the retrieved passages and abstain if evidence is insufficient.</p></div>
+      </div>
+    </section>
   </main>
-  <footer class="shell">Evidence Desk · Synthetic sample data · <a href="https://github.com/jayant13042004/evidence-desk-explorer">GitHub</a></footer>
+  <footer class="shell">Evidence Desk · <a href="https://github.com/jayant13042004/evidence-desk-explorer">Demo source on GitHub</a></footer>
 </body>
 </html>
-
