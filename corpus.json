@@ -1,0 +1,342 @@
+{
+  "Atlas": [
+    {
+      "location": "section 1",
+      "text": "Atlas is used for inventory reconciliation."
+    },
+    {
+      "location": "section 2",
+      "text": "Atlas is designed for warehouse leads."
+    },
+    {
+      "location": "section 3",
+      "text": "Atlas refreshes every 8 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Atlas retains records for 30 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Atlas exports to CSV."
+    },
+    {
+      "location": "section 6",
+      "text": "Atlas is hosted in Dublin."
+    },
+    {
+      "location": "section 7",
+      "text": "Atlas limits each batch to 200 items."
+    },
+    {
+      "location": "section 8",
+      "text": "Atlas is supported by Stock Ops."
+    }
+  ],
+  "Beacon": [
+    {
+      "location": "section 1",
+      "text": "Beacon is used for incident paging."
+    },
+    {
+      "location": "section 2",
+      "text": "Beacon is designed for on-call engineers."
+    },
+    {
+      "location": "section 3",
+      "text": "Beacon refreshes every 15 minutes."
+    },
+    {
+      "location": "section 4",
+      "text": "Beacon retains records for 90 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Beacon exports to JSON."
+    },
+    {
+      "location": "section 6",
+      "text": "Beacon is hosted in Sydney."
+    },
+    {
+      "location": "section 7",
+      "text": "Beacon limits each batch to 50 alerts."
+    },
+    {
+      "location": "section 8",
+      "text": "Beacon is supported by Reliability."
+    }
+  ],
+  "Cedar": [
+    {
+      "location": "section 1",
+      "text": "Cedar is used for invoice review."
+    },
+    {
+      "location": "section 2",
+      "text": "Cedar is designed for finance analysts."
+    },
+    {
+      "location": "section 3",
+      "text": "Cedar refreshes every 24 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Cedar retains records for 7 years."
+    },
+    {
+      "location": "section 5",
+      "text": "Cedar exports to PDF."
+    },
+    {
+      "location": "section 6",
+      "text": "Cedar is hosted in Frankfurt."
+    },
+    {
+      "location": "section 7",
+      "text": "Cedar limits each batch to 300 invoices."
+    },
+    {
+      "location": "section 8",
+      "text": "Cedar is supported by Accounts."
+    }
+  ],
+  "Drift": [
+    {
+      "location": "section 1",
+      "text": "Drift is used for route planning."
+    },
+    {
+      "location": "section 2",
+      "text": "Drift is designed for dispatchers."
+    },
+    {
+      "location": "section 3",
+      "text": "Drift refreshes every 2 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Drift retains records for 45 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Drift exports to GPX."
+    },
+    {
+      "location": "section 6",
+      "text": "Drift is hosted in Toronto."
+    },
+    {
+      "location": "section 7",
+      "text": "Drift limits each batch to 40 stops."
+    },
+    {
+      "location": "section 8",
+      "text": "Drift is supported by Logistics."
+    }
+  ],
+  "Ember": [
+    {
+      "location": "section 1",
+      "text": "Ember is used for energy reporting."
+    },
+    {
+      "location": "section 2",
+      "text": "Ember is designed for facilities managers."
+    },
+    {
+      "location": "section 3",
+      "text": "Ember refreshes every 6 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Ember retains records for 2 years."
+    },
+    {
+      "location": "section 5",
+      "text": "Ember exports to XLSX."
+    },
+    {
+      "location": "section 6",
+      "text": "Ember is hosted in Paris."
+    },
+    {
+      "location": "section 7",
+      "text": "Ember limits each batch to 75 meters."
+    },
+    {
+      "location": "section 8",
+      "text": "Ember is supported by Facilities."
+    }
+  ],
+  "Fjord": [
+    {
+      "location": "section 1",
+      "text": "Fjord is used for contract tracking."
+    },
+    {
+      "location": "section 2",
+      "text": "Fjord is designed for legal reviewers."
+    },
+    {
+      "location": "section 3",
+      "text": "Fjord refreshes every 12 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Fjord retains records for 5 years."
+    },
+    {
+      "location": "section 5",
+      "text": "Fjord exports to DOCX."
+    },
+    {
+      "location": "section 6",
+      "text": "Fjord is hosted in Oslo."
+    },
+    {
+      "location": "section 7",
+      "text": "Fjord limits each batch to 80 contracts."
+    },
+    {
+      "location": "section 8",
+      "text": "Fjord is supported by Legal Ops."
+    }
+  ],
+  "Grove": [
+    {
+      "location": "section 1",
+      "text": "Grove is used for leave management."
+    },
+    {
+      "location": "section 2",
+      "text": "Grove is designed for people partners."
+    },
+    {
+      "location": "section 3",
+      "text": "Grove refreshes every 4 hours."
+    },
+    {
+      "location": "section 4",
+      "text": "Grove retains records for 3 years."
+    },
+    {
+      "location": "section 5",
+      "text": "Grove exports to CSV."
+    },
+    {
+      "location": "section 6",
+      "text": "Grove is hosted in London."
+    },
+    {
+      "location": "section 7",
+      "text": "Grove limits each batch to 500 employees."
+    },
+    {
+      "location": "section 8",
+      "text": "Grove is supported by People Ops."
+    }
+  ],
+  "Harbor": [
+    {
+      "location": "section 1",
+      "text": "Harbor is used for shipment tracking."
+    },
+    {
+      "location": "section 2",
+      "text": "Harbor is designed for port agents."
+    },
+    {
+      "location": "section 3",
+      "text": "Harbor refreshes every 30 minutes."
+    },
+    {
+      "location": "section 4",
+      "text": "Harbor retains records for 180 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Harbor exports to XML."
+    },
+    {
+      "location": "section 6",
+      "text": "Harbor is hosted in Singapore."
+    },
+    {
+      "location": "section 7",
+      "text": "Harbor limits each batch to 150 shipments."
+    },
+    {
+      "location": "section 8",
+      "text": "Harbor is supported by Freight."
+    }
+  ],
+  "Iris": [
+    {
+      "location": "section 1",
+      "text": "Iris is used for image review."
+    },
+    {
+      "location": "section 2",
+      "text": "Iris is designed for design leads."
+    },
+    {
+      "location": "section 3",
+      "text": "Iris refreshes every 1 hour."
+    },
+    {
+      "location": "section 4",
+      "text": "Iris retains records for 60 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Iris exports to PNG."
+    },
+    {
+      "location": "section 6",
+      "text": "Iris is hosted in Tokyo."
+    },
+    {
+      "location": "section 7",
+      "text": "Iris limits each batch to 25 images."
+    },
+    {
+      "location": "section 8",
+      "text": "Iris is supported by Creative."
+    }
+  ],
+  "Juniper": [
+    {
+      "location": "section 1",
+      "text": "Juniper is used for ticket triage."
+    },
+    {
+      "location": "section 2",
+      "text": "Juniper is designed for support agents."
+    },
+    {
+      "location": "section 3",
+      "text": "Juniper refreshes every 5 minutes."
+    },
+    {
+      "location": "section 4",
+      "text": "Juniper retains records for 120 days."
+    },
+    {
+      "location": "section 5",
+      "text": "Juniper exports to JSON."
+    },
+    {
+      "location": "section 6",
+      "text": "Juniper is hosted in Mumbai."
+    },
+    {
+      "location": "section 7",
+      "text": "Juniper limits each batch to 100 tickets."
+    },
+    {
+      "location": "section 8",
+      "text": "Juniper is supported by Customer Care."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the evidence and measured retrieval results behind Evidence Desk.">
+  <title>Evidence Desk · Retrieval Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="shell"><a class="brand" href="./">◈ Evidence Desk</a><nav><a href="#explore">Explore</a><a href="#results">Results</a><a href="https://github.com/jayant13042004/evidence-desk-explorer">Source</a></nav></div></header>
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">AI engineering portfolio project</span>
+      <h1>Show the evidence behind an answer.</h1>
+      <p>The full project ingests PDF, DOCX, TXT and CSV files, combines semantic and keyword retrieval, optionally reranks passages, and asks Gemini or Groq to select verifiable quotes. This public explorer lets you inspect its synthetic sample corpus and measured retrieval results.</p>
+      <div class="tags"><span>100 benchmark questions</span><span>3 retrieval methods</span><span>10 sample documents</span></div>
+    </section>
+    <section id="explore" class="panel">
+      <div class="section-head"><div><span class="eyebrow">Interactive sample</span><h2>Explore the evidence</h2></div><span class="badge">Browser-only lexical ranking</span></div>
+      <p>Ask about a product in the sample sheets. This explorer ranks the supplied passages in your browser. The full backend, embeddings, providers, uploads and cited answers run locally through Docker.</p>
+      <form id="search"><label for="question">Question</label><div class="search-row"><input id="question" placeholder="What format does Atlas export to?" required maxlength="300"><button>Find passages</button></div></form>
+      <div class="examples">Try <button type="button" data-question="Where is Beacon hosted?">Beacon location</button><button type="button" data-question="How long does Cedar retain records?">Cedar retention</button><button type="button" data-question="Who supports Juniper?">Juniper support</button></div>
+      <div id="passages" aria-live="polite"><p class="empty">Enter a question to inspect matching passages.</p></div>
+    </section>
+    <section id="results" class="panel">
+      <span class="eyebrow">Measured locally</span><h2>Retrieval comparison</h2>
+      <p>All three methods saw the same 100 questions and 80 passages. Ninety questions were answerable, including ten requiring two documents. These synthetic product sheets are deliberately simple, so the results are a baseline.</p>
+      <div class="table-wrap"><table><thead><tr><th>Method</th><th>Recall@5</th><th>MRR@5</th><th>Mean retrieval time</th></tr></thead><tbody><tr><td>Dense</td><td>98.33%</td><td>0.912</td><td>18.5 ms</td></tr><tr><td>Hybrid</td><td>96.67%</td><td>0.862</td><td>20.4 ms</td></tr><tr><td>Hybrid + reranking</td><td>100%</td><td>0.976</td><td>172.3 ms</td></tr></tbody></table></div>
+      <p>Hybrid lost ground on repeated product names. Reranking recovered the labelled passages at higher latency. The full per-question outputs, evaluation code and failure discussion are in the repository.</p>
+      <a class="link" href="https://github.com/jayant13042004/evidence-desk-explorer/blob/main/BENCHMARK.md">Read the methodology →</a>
+    </section>
+    <section class="panel last"><span class="eyebrow">System design</span><h2>What runs in the full app</h2><div class="steps"><div><b>1</b><h3>Ingest</h3><p>Validate and extract text with document locations. Store chunks in PostgreSQL and embeddings in Qdrant.</p></div><div><b>2</b><h3>Retrieve</h3><p>Search vectors and BM25 terms. Combine rankings with reciprocal rank fusion and optionally rerank.</p></div><div><b>3</b><h3>Answer</h3><p>Send limited evidence to Gemini or Groq. Verify returned quotes against retrieved passages and abstain when evidence is missing.</p></div></div><a class="link" href="https://github.com/jayant13042004/evidence-desk-explorer/blob/main/README.md">View demo source →</a></section>
+  </main>
+  <footer class="shell">Evidence Desk · Synthetic sample data · <a href="https://github.com/jayant13042004/evidence-desk-explorer">GitHub</a></footer>
+</body>
+</html>
+
